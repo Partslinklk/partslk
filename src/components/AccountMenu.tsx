@@ -21,51 +21,11 @@ const PRIMARY: Item[] = [
     ),
   },
   {
-    label: "My Coins",
-    href: "#",
-    icon: (
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="8" />
-        <path d="M12 8v8M9.5 10.5h3.2a1.5 1.5 0 0 1 0 3H9.5" />
-      </svg>
-    ),
-  },
-  {
-    label: "Message Center",
-    href: "#",
-    icon: (
-      <svg viewBox="0 0 24 24">
-        <path d="M4 5h16v11H8l-4 4V5Z" />
-        <path d="M8 9h8M8 12h5" />
-      </svg>
-    ),
-  },
-  {
-    label: "Payment",
-    href: "#",
-    icon: (
-      <svg viewBox="0 0 24 24">
-        <rect x="3" y="6" width="18" height="12" rx="2" />
-        <path d="M3 10h18M7 14h4" />
-      </svg>
-    ),
-  },
-  {
     label: "Wish List",
-    href: "/my-account?tab=wishlist",
+    href: "/wishlist",
     icon: (
       <svg viewBox="0 0 24 24">
         <path d="M12 20s-7-4.6-7-9.4A3.6 3.6 0 0 1 12 7a3.6 3.6 0 0 1 7 3.6C19 15.4 12 20 12 20Z" />
-      </svg>
-    ),
-  },
-  {
-    label: "My Coupons",
-    href: "#",
-    icon: (
-      <svg viewBox="0 0 24 24">
-        <path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z" />
-        <path d="M14 7v10" strokeDasharray="2 2" />
       </svg>
     ),
   },

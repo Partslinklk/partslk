@@ -6,26 +6,26 @@ import { useState } from "react";
 const QA_ITEMS = [
   {
     q: "How can you help?",
-    a: "Our support team can help you find the right part for your vehicle, track an order, or sort out a return — just send us a message and we'll get back to you fast.",
+    a: "Our support team can help you find the right part for your vehicle, check an order, or sort out a return. Send us a message from the Contact Us page and we'll reply by email.",
   },
   {
     q: "What is your return policy?",
-    a: "Unused parts in their original packaging can be returned within 30 days of delivery for a full refund. Electrical and special-order items are covered by the manufacturer's warranty instead.",
+    a: "Unused parts in their original packaging can be returned within 30 days of delivery. Electrical and special-order items are covered by the manufacturer's warranty instead. See our Return Policy page for the full details.",
   },
   {
     q: "What payment methods do you accept?",
-    a: "We accept Visa and Mastercard cards at checkout. All payments are processed securely and your card details are never stored on our servers.",
+    a: "You can pay online by Visa or Mastercard through our secure payment partner, or choose cash on delivery. Your card details are never stored on our servers.",
   },
   {
     q: "Do you offer bulk or trade pricing?",
-    a: "Yes — workshops and resellers can apply for a trade account to unlock volume discounts. Reach out through the contact form and our team will set you up.",
+    a: "Yes. Workshops and resellers can ask about trade pricing through the contact form and our team will get back to you.",
   },
 ];
 
 const FEATURES = [
   {
-    title: "Submit a task",
-    text: "Open a support ticket and our team will get back to you within 24 hours.",
+    title: "Ask us anything",
+    text: "Send us your question through the contact form and our team will reply by email.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8}>
         <rect x="4" y="4" width="16" height="16" rx="3" />
@@ -34,8 +34,8 @@ const FEATURES = [
     ),
   },
   {
-    title: "Send message",
-    text: "Chat with our team for quick answers to product and order questions.",
+    title: "Fitment help",
+    text: "Not sure a part fits your vehicle? Tell us the make, model and year and we will check for you.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8}>
         <path d="M4 5h16v11H8l-4 4V5Z" />
@@ -43,8 +43,8 @@ const FEATURES = [
     ),
   },
   {
-    title: "Trusted experience",
-    text: "Thousands of verified reviews from real customers who shop with us.",
+    title: "Genuine parts",
+    text: "We source parts from trusted brands, so you get quality and a proper fit.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8}>
         <circle cx="12" cy="8" r="3.5" />
@@ -58,20 +58,20 @@ const ACCORDION_ITEMS = [
   {
     q: "How do I track my order?",
     a: [
-      "Once your order ships, you'll receive an email with a tracking link so you can follow it every step of the way. You can also check order status any time from your account dashboard.",
+      "Once your order ships, you'll receive an email with the details. You can also check your order status any time on the Track Order page with your order number and email, or from My Account after signing in.",
     ],
   },
   {
-    q: "Do you ship internationally?",
+    q: "Where do you deliver?",
     a: [
-      "We currently ship across the United States and Canada, with select international shipping available at checkout for eligible parts.",
+      "We deliver within Sri Lanka. Delivery options and charges for your address are shown at checkout before you pay.",
     ],
   },
   {
     q: "What is your warranty policy?",
     a: [
-      "Most parts we sell are covered by the manufacturer's warranty, which typically ranges from 1 to 3 years depending on the brand and part type.",
-      "If a part fails under normal use within the warranty period, contact our support team with your order number and we'll arrange a replacement or refund.",
+      "Most parts we sell are covered by the manufacturer's warranty. The length depends on the brand and part type.",
+      "If a part fails under normal use within the warranty period, contact our support team with your order number and we'll help arrange a replacement or refund.",
     ],
   },
 ];
@@ -101,7 +101,7 @@ export function FaqPage() {
             <h2 className="faq-heading">Frequently Asked Question</h2>
             <p className="faq-lead">
               Can&apos;t find what you&apos;re looking for? Here are the questions our customers ask
-              most often about ordering, shipping and returns.
+              most often about ordering, delivery and returns.
             </p>
 
             <div className="faq-banner">
@@ -131,8 +131,8 @@ export function FaqPage() {
         </div>
 
         <div className="faq-accordion-section">
-          <span className="faq-kicker is-center">Pick one of 3 FAQ styles</span>
-          <h2 className="faq-heading is-center">Display FAQ accordions</h2>
+          <span className="faq-kicker is-center">Orders &amp; delivery</span>
+          <h2 className="faq-heading is-center">More answers</h2>
 
           <div className="faq-accordion">
             {ACCORDION_ITEMS.map((item, i) => {

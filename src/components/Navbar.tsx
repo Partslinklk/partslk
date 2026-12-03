@@ -55,9 +55,9 @@ export function Navbar() {
       <div className="nav-main">
       <div className="wrap">
         <div className="nav-top">
-          <Link className="logo" href="/" aria-label="Automize home">
+          <Link className="logo" href="/" aria-label="Partslk home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo-img" src="/logo.png" alt="Automize" />
+            <img className="logo-img" src="/logo.png" alt="Partslk" />
           </Link>
 
           <SearchBar />

@@ -7,8 +7,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter-nf", display: 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope-nf", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Shadcn Admin",
-  description: "Admin Dashboard UI built with Shadcn.",
+  title: "Partslk Admin",
+  description: "Partslk store administration.",
+  robots: { index: false, follow: false },
   icons: {
     icon: [
       { url: "/admin/images/favicon.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },

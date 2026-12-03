@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OPENING_HOURS, SUPPORT_EMAIL } from "@/lib/site-info";
 
 const PAY_METHODS = [
   { name: "Visa", logo: "/Visa_Inc._logo_(2021–present).svg" },
@@ -8,28 +9,23 @@ const PAY_METHODS = [
 const QUICK_LINKS = [
   { label: "Contact Us", href: "/contact-us" },
   { label: "About Us", href: "/about-us" },
-  { label: "Careers", href: "/" },
-  { label: "Our Stories", href: "/" },
-  { label: "Report Abuse", href: "/" },
-  { label: "Payment", href: "/" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Shop All Products", href: "/products" },
+  { label: "Categories", href: "/categories" },
 ];
 
 const SERVICES_LINKS = [
-  { label: "Return Policy", href: "/" },
-  { label: "Terms Of Use", href: "/" },
-  { label: "Privacy", href: "/" },
-  { label: "Sitemap", href: "/" },
-  { label: "Product Support", href: "/" },
-  { label: "Redeem Voucher", href: "/" },
+  { label: "Return Policy", href: "/return-policy" },
+  { label: "Shipping & Delivery", href: "/shipping-policy" },
+  { label: "Terms Of Use", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Sitemap", href: "/sitemap.xml" },
 ];
 
 const ACCOUNT_LINKS = [
-  { label: "Term & policy", href: "/" },
-  { label: "Press", href: "/" },
-  { label: "Delivery", href: "/" },
-  { label: "Service", href: "/" },
-  { label: "Order Traking", href: "/" },
-  { label: "Policy & Rules", href: "/" },
+  { label: "My Account", href: "/my-account" },
+  { label: "Wishlist", href: "/wishlist" },
+  { label: "Order Tracking", href: "/track-order" },
 ];
 
 export function Footer() {
@@ -37,36 +33,16 @@ export function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-cols">
         <div className="footer-col footer-about">
-          <Link className="footer-logo" href="/" aria-label="Automize home">
+          <Link className="footer-logo" href="/" aria-label="Partslk home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="Automize" />
+            <img src="/logo.png" alt="Partslk" />
           </Link>
           <h3>About Our Store</h3>
           <p>
-            Welcome to Automize, where we pride ourselves on providing exceptional parts and
-            unparalleled customer service. Our store is a haven for those who appreciate quality,
+            Welcome to Partslk, where we pride ourselves on providing genuine parts and
+            dependable customer service. Our store is for drivers who value quality,
             fit, and reliability.
           </p>
-
-          <div className="footer-social">
-            <a href="#" aria-label="Facebook" className="footer-social-link">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M13.5 21v-7.5H16l.5-3H13.5V8.5c0-.9.25-1.5 1.53-1.5H16.5V4.36C16.2 4.32 15.2 4.25 14 4.25c-2.4 0-4 1.46-4 4.15V10.5H7.5v3H10V21h3.5Z" />
-              </svg>
-            </a>
-            <a href="#" aria-label="Instagram" className="footer-social-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7}>
-                <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17" cy="7" r="0.8" fill="currentColor" stroke="none" />
-              </svg>
-            </a>
-            <a href="#" aria-label="WhatsApp" className="footer-social-link">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.3A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.3-.2-2.7.8.8-2.6-.2-.3A7.2 7.2 0 0 1 12 4.8Zm-3.3 3.5c-.2 0-.5 0-.7.3-.2.3-.9.8-.9 2s.9 2.3 1 2.5c.1.1 1.7 2.7 4.3 3.7 2.1.9 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3l-1.9-.9c-.3-.1-.4-.2-.6.1l-.6.9c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.3-.8-.7-1.3-1.6-1.4-1.9-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5l-.9-2c-.2-.5-.4-.4-.6-.4Z" />
-              </svg>
-            </a>
-          </div>
         </div>
 
         <div className="footer-col">
@@ -85,7 +61,7 @@ export function Footer() {
           <ul>
             {SERVICES_LINKS.map((l) => (
               <li key={l.label}>
-                <Link href={l.href}>{l.label}</Link>
+                {l.href.endsWith(".xml") ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}
               </li>
             ))}
           </ul>
@@ -107,30 +83,17 @@ export function Footer() {
           <ul className="footer-contact-list">
             <li>
               <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6}>
-                <path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" />
-                <circle cx="12" cy="10" r="2.5" />
-              </svg>
-              <span>60 29th Street San Francisco, 507-Union Trade Center, United States America - 94110</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6}>
-                <path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 9 9 0 0 0 2.8.45 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 9 9 0 0 0 .45 2.8 1 1 0 0 1-.25 1L6.6 10.8Z" />
-              </svg>
-              <span>(+91)-012-345-6789</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6}>
-                <rect x="7" y="2" width="10" height="20" rx="2" />
-                <path d="M11 18h2" />
-              </svg>
-              <span>(+91) 9876-543-210</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6}>
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m4 6.5 8 6 8-6" />
               </svg>
-              <span>support@automize.com</span>
+              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6}>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.2 2" />
+              </svg>
+              <span>Open: {OPENING_HOURS}</span>
             </li>
           </ul>
         </div>
@@ -139,7 +102,7 @@ export function Footer() {
       <div className="footer-bottom">
         <div className="wrap footer-bottom-inner">
           <p className="footer-copy">
-            &copy; {new Date().getFullYear()} Automize. All rights reserved.
+            &copy; {new Date().getFullYear()} Partslk. All rights reserved.
           </p>
 
           <div className="footer-pay">

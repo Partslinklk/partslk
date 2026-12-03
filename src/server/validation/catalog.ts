@@ -58,6 +58,11 @@ const productBase = z.object({
   action: z.enum(["Add To Cart", "Select Options", "Buy Product", "View Products"]).default("Add To Cart"),
   highlight: z.enum(["best-seller", "new-arrival"]).nullish(),
   stock: z.number().int().min(0).default(0),
+  /**
+   * Admin forms send the stock they loaded. When it differs from the live stock (sales happened while the form was open),
+   * the edit is applied as a change relative to it instead of overwriting the live number. Optional: left out = full replace.
+   */
+  stockBefore: z.number().int().min(0).optional(),
   published: z.boolean().default(true),
   sku: text(80).nullish(),
 });

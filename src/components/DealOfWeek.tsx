@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ImageSlot } from "./ImageSlot";
 import { type FeaturedProduct } from "@/lib/weekly-deals";
@@ -91,9 +92,9 @@ function FeaturedRow({ product }: { product: FeaturedProduct }) {
         <p className="dow-frow-name">{product.name}</p>
         <StarRow rating={product.rating} />
         <span className="dow-frow-price">{formatProductPrice(product)}</span>
-        <a className="dow-link" href="#">
+        <Link className="dow-link" href={`/products/${encodeURIComponent(product.id)}`}>
           {product.ctaLabel}
-        </a>
+        </Link>
       </div>
     </div>
   );

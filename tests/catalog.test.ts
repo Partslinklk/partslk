@@ -86,3 +86,33 @@ describe("product gallery storage", () => {
     expect(p.images).toEqual(["/old.png"]);
   });
 });
+
+describe("product stock edits made from a stale admin form", () => {
+  const save = (stock: number, stockBefore?: number) =>
+    updateResource("products", "wheel", productSchema.parse({ id: "wheel", name: "Wheel", price: 100, stock, ...(stockBefore === undefined ? {} : { stockBefore }) }));
+  const stockNow = async () => (await getResource("products", "wheel"))!.stock;
+
+  beforeEach(async () => {
+    await createResource("products", productSchema.parse({ id: "wheel", name: "Wheel", price: 100, stock: 10 }));
+  });
+
+  it("keeps sales made while the form was open when the stock field was not touched", async () => {
+    await query("update products set stock = 7 where id = 'wheel'"); // 3 sold after the form loaded (stock 10)
+    expect(await save(10, 10)).toBe(true);
+    expect(await stockNow()).toBe(7);
+  });
+
+  it("applies a restock on top of the live stock", async () => {
+    await query("update products set stock = 7 where id = 'wheel'");
+    await save(15, 10); // admin added 5 units
+    expect(await stockNow()).toBe(12);
+  });
+
+  it("never goes below zero, and replaces the stock outright when no stockBefore is sent", async () => {
+    await query("update products set stock = 2 where id = 'wheel'");
+    await save(0, 10);
+    expect(await stockNow()).toBe(0);
+    await save(25);
+    expect(await stockNow()).toBe(25);
+  });
+});

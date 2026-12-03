@@ -28,9 +28,10 @@ export const PUT = handle(async (request: Request, ctx: Ctx) => {
   if (item.id !== id) throw new HttpError(400, "The id in the body must match the URL.");
   const before = await getResource(resource, id);
   if (!(await updateResource(resource, id, item))) throw new HttpError(404, "Not found.");
-  await logAudit(admin, `${resource}.update`, resource, id, { before, after: item });
+  const after = (await getResource(resource, id)) ?? item;
+  await logAudit(admin, `${resource}.update`, resource, id, { before, after });
   refreshStorefront();
-  return json(item);
+  return json(after);
 });
 
 export const DELETE = handle(async (request: Request, ctx: Ctx) => {

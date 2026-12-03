@@ -344,6 +344,9 @@ export function CheckoutPage({ countries }: { countries: { code: string; name: s
             <p>
               Order <strong>{orderId}</strong> is confirmed. {paidNote ?? "We will email you the details shortly."}
             </p>
+            <p>
+              Keep your order number: you can follow your order any time on the <Link href="/track-order">Track Order</Link> page.
+            </p>
             <Link href="/products" className="checkout-btn ck-empty-btn">
               Continue Shopping
             </Link>

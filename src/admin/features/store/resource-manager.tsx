@@ -127,7 +127,8 @@ export function ResourceManager<T extends Item>({
   }
 
   function openEdit(item: T) {
-    setEditing({ ...item })
+    // Remember the stock this form was opened with, so a save can't overwrite sales made in the meantime.
+    setEditing({ ...item, ...(collection === 'products' && typeof item.stock === 'number' ? { stockBefore: item.stock } : {}) })
     setIsNew(false)
     setError('')
   }

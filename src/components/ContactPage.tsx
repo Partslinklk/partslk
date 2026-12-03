@@ -3,36 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/customer-context";
-
-const STORE_ADDRESS = "60 29th Street San Francisco, 507-Union Trade Center";
-const MAP_SRC = `https://maps.google.com/maps?q=${encodeURIComponent(STORE_ADDRESS)}&z=13&output=embed`;
+import { OPENING_HOURS, SUPPORT_EMAIL } from "@/lib/site-info";
 
 const INFO_ITEMS = [
   {
-    label: "60 29th San Francisco, 507 - Union Trade Center",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6}>
-        <path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </svg>
-    ),
-  },
-  {
     label: (
       <>
-        Call us : <strong>9876-543-210</strong>
-      </>
-    ),
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.6}>
-        <path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 9 9 0 0 0 2.8.45 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 9 9 0 0 0 .45 2.8 1 1 0 0 1-.25 1L6.6 10.8Z" />
-      </svg>
-    ),
-  },
-  {
-    label: (
-      <>
-        Mail us : <strong>support@automize.com</strong>
+        Mail us : <a href={`mailto:${SUPPORT_EMAIL}`}><strong>{SUPPORT_EMAIL}</strong></a>
       </>
     ),
     icon: (
@@ -45,7 +22,7 @@ const INFO_ITEMS = [
   {
     label: (
       <>
-        Open time : <strong>10:00AM &ndash; 6:00PM</strong>
+        Open time : <strong>{OPENING_HOURS}</strong>
       </>
     ),
     icon: (
@@ -101,16 +78,7 @@ export function ContactPage() {
       </section>
 
       <div className="wrap">
-        <div className="ct-layout">
-          <div className="ct-map">
-            <iframe
-              src={MAP_SRC}
-              title="Store location"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
-
+        <div className="ct-layout is-single">
           <div className="ct-form-col">
             <h2 className="ct-form-title">Get In Touch With Us</h2>
             <p className="ct-form-sub">If you wish to directly reach us, Please fill out the form below -</p>

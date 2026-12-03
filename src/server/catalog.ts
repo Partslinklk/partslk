@@ -265,15 +265,19 @@ export function updateResource(name: ResourceName, id: string, item: Row): Promi
   return tx(async (c) => {
     if (name === "products") {
       const prev = (await c.query<{ stock: number }>("select stock from products where id = $1 and deleted_at is null for update", [id])).rows[0];
+      // The form sends the stock it loaded (stockBefore): apply the admin's change on top of the live stock, so sales made
+      // while the form was open are not overwritten. Without stockBefore the stock is replaced outright.
+      let stock = Number(item.stock ?? 0);
+      if (prev && item.stockBefore != null) stock = Math.max(0, prev.stock + (stock - Number(item.stockBefore)));
       const r = await c.query(
         `update products set name=$2, image=$3, description=$4, brand=$5, colors=$6, size=$7, price=$8,
                 original_price=$9, rating=$10, review_count=$11, action=$12, highlight=$13, stock=$14,
                 published=$15, sku=$16, updated_at=now()
           where id = $1 and deleted_at is null`,
-        [id, ...productParams(item)],
+        [id, ...productParams({ ...item, stock })],
       );
       if (!r.rowCount) return false;
-      const delta = Number(item.stock ?? 0) - (prev?.stock ?? 0);
+      const delta = stock - (prev?.stock ?? 0);
       if (delta !== 0) await c.query("insert into stock_movements (product_id, delta, reason) values ($1, $2, 'adjust')", [id, delta]);
       await setProductCategories(c, id, item.categories);
       await setProductImages(c, id, item.images);

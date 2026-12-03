@@ -87,7 +87,9 @@ export function useCollection<T extends { id: string }>(name: CollectionName) {
           await call('PUT', `${base}/reorder`, { ids: next.map((i) => i.id) })
         }
 
-        setItems(next)
+        // Products: show what the server stored (stock can differ from what was typed if sales happened meanwhile).
+        if (name === 'products') setItems(await load().catch(() => next))
+        else setItems(next)
         toast.success(message)
         return true
       } catch (err) {
